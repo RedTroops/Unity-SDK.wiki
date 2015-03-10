@@ -6,7 +6,7 @@
 #RedTroops SDK 2.0 for Unity
 
 ####<a name="ac"></a>Android Platform for Unity C# scripting
-3) Add the following lines in your scripts to trigger an interstitial ad:
+1) Add the following lines in your scripts to trigger an interstitial ad:
 
 > You need to import System to enable error catching. Add `using System;` to the top of your script.
 
@@ -26,7 +26,7 @@
 
 ```
 
-4) Add the following lines in your scripts to trigger a banner ad:
+2) Add the following lines in your scripts to trigger a banner ad:
 
 ```csharp
 
@@ -44,6 +44,6 @@
 
 ```
 
-5) Export your project to Android project.
+3) Export your project to Android project.
 
-6) Follow [Unity Android SDK](http://github.com/redtroops/android-sdk) documentation for implementation in your exported project.
+4) Follow [Unity Android SDK](http://github.com/redtroops/android-sdk) documentation for implementation in your exported project.
