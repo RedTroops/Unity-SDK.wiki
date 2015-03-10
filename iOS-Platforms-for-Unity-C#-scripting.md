@@ -74,4 +74,4 @@ public class RedTroopsSDK : MonoBehaviour {
 
 5) Export your project to iOS project.
 
-6) Follow [Unity iOS SDK](http://github.com/redtroops/ios-sdk) documentation for implementation in your exported projects.
+6) Follow [Unity iOS SDK](https://github.com/RedTroops/IOS-SDK/wiki/Unity:-iOS-SDK-Integration) documentation for implementation in your exported projects.
