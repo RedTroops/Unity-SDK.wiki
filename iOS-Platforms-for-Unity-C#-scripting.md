@@ -5,7 +5,7 @@
 
 #RedTroops SDK 2.0 for Unity
 
-####<a name="iac"></a>iOS Platforms for Unity C# scripting
+####<a name="ic"></a>iOS Platforms for Unity C# scripting
 
 1) Create a new *C#* script in your scripts folder named *RedTroopsSDK* containing the following:
 
@@ -72,6 +72,6 @@ public class RedTroopsSDK : MonoBehaviour {
 
 ```
 
-5) Export your project to iOS projects.
+5) Export your project to iOS project.
 
-6) Follow [Unity iOS SDK](http://github.com/redtroops/ios-sdk) documentations for implementations in your exported projects.
+6) Follow [Unity iOS SDK](http://github.com/redtroops/ios-sdk) documentation for implementation in your exported projects.
