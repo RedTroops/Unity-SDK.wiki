@@ -98,4 +98,4 @@ public class RedTroopsSDK : MonoBehaviour {
 
 5) Export your project to Android and to iOS projects.
 
-6) Follow [Unity Android SDK](http://github.com/redtroops/android-sdk) and [Unity iOS SDK](http://github.com/redtroops/ios-sdk) documentations for implementations in your exported projects.
+6) Follow [Unity Android SDK](http://github.com/redtroops/android-sdk) and [Unity iOS SDK](https://github.com/RedTroops/IOS-SDK/wiki/Unity:-iOS-SDK-Integration) documentations for implementations in your exported projects.
