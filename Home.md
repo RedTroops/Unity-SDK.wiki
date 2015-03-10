@@ -1,1 +1,1 @@
-Welcome to the Unity-SDK wiki!
+Visit [https://github.com/RedTroops/Unity-SDK](https://github.com/RedTroops/Unity-SDK) to start.
