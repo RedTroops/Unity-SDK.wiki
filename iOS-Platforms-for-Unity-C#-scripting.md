@@ -3,7 +3,7 @@
 </p>
 
 
-#RedTroops SDK 2.0 for Unity
+#RedTroops SDK 3.2.0 for Unity
 
 ####<a name="ic"></a>iOS Platforms for Unity C# scripting
 
