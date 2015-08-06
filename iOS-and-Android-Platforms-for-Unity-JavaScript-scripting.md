@@ -22,73 +22,73 @@ public class RedTroopsSDK : MonoBehaviour {
     [System.Runtime.InteropServices.DllImport("__Internal")]
     extern static public int checkAd(int adType);
 
-    void GetInterstitial()
+    public void GetInterstitial()
     {
         Debug.Log ("Requested Interstitial");
         getAd(2);
     }
 
-    void GetTopBanner()
+    public void GetTopBanner()
     {
         Debug.Log ("Requested Top Banner");
         getAd(0);
     }
 
-    void GetBottomBanner()
+    public void GetBottomBanner()
     {
         Debug.Log ("Requested Bottom Banner");
         getAd(1);
     }
 
-    void GetNative()
+    public void GetNative()
     {
         Debug.Log ("Requested Native");
         getAd(3);
     }
 
-    void GetAudio()
+    public void GetAudio()
     {
         Debug.Log ("Requested Audio");
         getAd(4);
     }
 
-    void GetVideo()
+    public void GetVideo()
     {
         Debug.Log ("Requested Video");
         getAd(5);
     }
 
-    void CheckInterstitial()
+    public bool CheckInterstitial()
     {
         Debug.Log ("Checking Interstitial");
         return checkAd(2) == 1;
     }
 
-    void CheckTopBanner()
+    public bool CheckTopBanner()
     {
         Debug.Log ("Checking Top Banner");
         return checkAd(0) == 1;
     }
 
-    void CheckBottomBanner()
+    public bool CheckBottomBanner()
     {
         Debug.Log ("Checking Bottom Banner");
         return checkAd(1) == 1;
     }
 
-    void CheckNative()
+    public bool CheckNative()
     {
         Debug.Log ("Checking Native");
         return checkAd(3) == 1;
     }
 
-    void CheckAudio()
+    public bool CheckAudio()
     {
         Debug.Log ("Checking Audio");
         return checkAd(4) == 1;
     }
 
-    void CheckVideo()
+    public bool CheckVideo()
     {
         Debug.Log ("Checking Video");
         return checkAd(5) == 1;
@@ -132,6 +132,40 @@ if (Application.platform == RuntimePlatform.IPhonePlayer) {
 
 ```
 
-4) Export your project to Android and to iOS projects.
+4) Add the following lines to check if an advertisement is ready to be shown:
 
-5) Follow [Unity Android SDK](http://github.com/redtroops/android-sdk) and [Unity iOS SDK](https://github.com/RedTroops/IOS-SDK/wiki/Unity:-iOS-SDK-Integration) documentations for implementations in your exported projects.
+```js
+
+#if UNITY_IPHONE
+if (Application.platform == RuntimePlatform.IPhonePlayer) {
+    try{
+   			if(this.GetComponent(RedTroopsSDK).checkInterstitial()){
+                  // Do Something
+            }
+            if(this.GetComponent(RedTroopsSDK).checkTopBanner()){
+                  // Do Something
+            }
+            if(this.GetComponent(RedTroopsSDK).checkBottomBanner()){
+                  // Do Something
+            }
+            if(this.GetComponent(RedTroopsSDK).checkNative()){
+                  // Do Something
+            }
+            if(this.GetComponent(RedTroopsSDK).checkAudio()){
+                  // Do Something
+            }
+            if(this.GetComponent(RedTroopsSDK).checkVideo()){
+                  // Do Something
+            }
+        } catch (Exception err){
+            Debug.Log("SDK does not exist");
+        }
+    }
+#endif
+```
+
+> Note: Currently checking if an ad is loaded is only avaiable for iOS projects.
+
+5) Export your project to Android and to iOS projects.
+
+6) Follow [Unity Android SDK](http://github.com/redtroops/android-sdk) and [Unity iOS SDK](https://github.com/RedTroops/IOS-SDK/wiki/Unity:-iOS-SDK-Integration) documentations for implementations in your exported projects.
