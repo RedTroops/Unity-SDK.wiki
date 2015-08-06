@@ -7,7 +7,13 @@
 
 ####<a name="ic"></a>iOS Platforms for Unity C# scripting
 
-1) Create a new *C#* script in your scripts folder named *RedTroopsSDK* containing the following:
+1) Create a new *C#* script in your *Plugins* folder (Not in your scripts folder) named *RedTroopsSDK* containing the following:
+
+[Download link](https://raw.githubusercontent.com/RedTroops/Unity-SDK/master/RedTroopsSDK.cs)
+
+Or copy and paste into `Plugins/RedTroopsSDK.cs`:
+
+> Required: Create Plugins folder if it did not exist.
 
 ```csharp
 using UnityEngine;
@@ -20,73 +26,73 @@ public class RedTroopsSDK : MonoBehaviour {
     [System.Runtime.InteropServices.DllImport("__Internal")]
     extern static public int checkAd(int adType);
 
-    public static void GetInterstitial()
+    public void GetInterstitial()
     {
         Debug.Log ("Requested Interstitial");
         getAd(2);
     }
 
-    public static void GetTopBanner()
+    public void GetTopBanner()
     {
         Debug.Log ("Requested Top Banner");
         getAd(0);
     }
 
-    public static void GetBottomBanner()
+    public void GetBottomBanner()
     {
         Debug.Log ("Requested Bottom Banner");
         getAd(1);
     }
 
-    public static void GetNative()
+    public void GetNative()
     {
         Debug.Log ("Requested Native");
         getAd(3);
     }
 
-    public static void GetAudio()
+    public void GetAudio()
     {
         Debug.Log ("Requested Audio");
         getAd(4);
     }
 
-    public static void GetVideo()
+    public void GetVideo()
     {
         Debug.Log ("Requested Video");
         getAd(5);
     }
 
-    public static bool CheckInterstitial()
+    public bool CheckInterstitial()
     {
         Debug.Log ("Checking Interstitial");
         return checkAd(2) == 1;
     }
 
-    public static bool CheckTopBanner()
+    public bool CheckTopBanner()
     {
         Debug.Log ("Checking Top Banner");
         return checkAd(0) == 1;
     }
 
-    public static bool CheckBottomBanner()
+    public bool CheckBottomBanner()
     {
         Debug.Log ("Checking Bottom Banner");
         return checkAd(1) == 1;
     }
 
-    public static bool CheckNative()
+    public bool CheckNative()
     {
         Debug.Log ("Checking Native");
         return checkAd(3) == 1;
     }
 
-    public static bool CheckAudio()
+    public bool CheckAudio()
     {
         Debug.Log ("Checking Audio");
         return checkAd(4) == 1;
     }
 
-    public static bool CheckVideo()
+    public bool CheckVideo()
     {
         Debug.Log ("Checking Video");
         return checkAd(5) == 1;
@@ -94,7 +100,11 @@ public class RedTroopsSDK : MonoBehaviour {
 }
 ```
 
-2) In a GameObject, when you wish to trigger an ad add the following lines: 
+2) Add RedTroopsSDK C# script which we have created in step 1 to a GameObject which will trigger the advertisements (e.g. your GameController). This is done by selecting the GameObject, and selecting "Add a new component" -> RedTroops SDK.
+
+> You may add it on multiple GameObjects.
+
+3) Add the following lines to trigger all or any of the ads:
 
 > You need to import System to enable error catching. Add `using System;` to the top of your script.
 
@@ -103,12 +113,12 @@ public class RedTroopsSDK : MonoBehaviour {
 #if UNITY_IPHONE
     if (Application.platform == RuntimePlatform.IPhonePlayer) {
         try{
-            RedTroopsSDK.GetInterstitial();
-            RedTroopsSDK.GetTopBanner();
-            RedTroopsSDK.GetBottomBanner();
-            RedTroopsSDK.GetNative();
-            RedTroopsSDK.GetAudio();
-            RedTroopsSDK.GetVideo();
+            this.GetComponent(RedTroopsSDK).GetInterstitial();
+            this.GetComponent(RedTroopsSDK).GetTopBanner();
+            this.GetComponent(RedTroopsSDK).GetBottomBanner();
+            this.GetComponent(RedTroopsSDK).GetNative();
+            this.GetComponent(RedTroopsSDK).GetAudio();
+            this.GetComponent(RedTroopsSDK).GetVideo();
         } catch (Exception err){
             Debug.Log("SDK does not exist");
         }
@@ -117,38 +127,27 @@ public class RedTroopsSDK : MonoBehaviour {
 
 ```
 
-4) Add the following lines to check if an advertisement is ready to be shown:
+4) Add the following lines to check if an ad exists:
 
 ```csharp
 
 #if UNITY_IPHONE
     if (Application.platform == RuntimePlatform.IPhonePlayer) {
         try{
-            if(RedTroopsSDK.checkInterstitial()){
-                  // Do Something
-            }
-            if(RedTroopsSDK.checkTopBanner()){
-                  // Do Something
-            }
-            if(RedTroopsSDK.checkBottomBanner()){
-                  // Do Something
-            }
-            if(RedTroopsSDK.checkNative()){
-                  // Do Something
-            }
-            if(RedTroopsSDK.checkAudio()){
-                  // Do Something
-            }
-            if(RedTroopsSDK.checkVideo()){
-                  // Do Something
-            }
+             this.GetComponent(RedTroopsSDK).GetInterstitial();
+             this.GetComponent(RedTroopsSDK).GetTopBanner();
+             this.GetComponent(RedTroopsSDK).GetBottomBanner();
+             this.GetComponent(RedTroopsSDK).GetNative();
+             this.GetComponent(RedTroopsSDK).GetAudio();
+             this.GetComponent(RedTroopsSDK).GetVideo();
         } catch (Exception err){
             Debug.Log("SDK does not exist");
         }
     }
 #endif
-
 ```
+
+> Note: Currently checking if an ad is loaded is only available for iOS projects.
 
 5) Export your project to iOS project.
 
