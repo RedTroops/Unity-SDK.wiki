@@ -3,7 +3,7 @@
 </p>
 
 
-#RedTroops SDK 2.0 for Unity
+#RedTroops SDK 3.2 for Unity
 
 ####<a name="iaj"></a>iOS and Android Platforms for Unity JavaScript scripting
 
@@ -18,20 +18,80 @@ using System.Collections;
 public class RedTroopsSDK : MonoBehaviour {
 
     [System.Runtime.InteropServices.DllImport("__Internal")]
-    extern static public void GetUnityInterstitial();
+    extern static public void getAd(int adType);
     [System.Runtime.InteropServices.DllImport("__Internal")]
-    extern static public void GetUnityBanner();
+    extern static public int checkAd(int adType);
 
     void GetInterstitial()
     {
         Debug.Log ("Requested Interstitial");
-        GetUnityInterstitial();
+        getAd(2);
     }
 
-    void GetBanner()
+    void GetTopBanner()
     {
-        Debug.Log ("Requested Banner");
-        GetUnityBanner();
+        Debug.Log ("Requested Top Banner");
+        getAd(0);
+    }
+
+    void GetBottomBanner()
+    {
+        Debug.Log ("Requested Bottom Banner");
+        getAd(1);
+    }
+
+    void GetNative()
+    {
+        Debug.Log ("Requested Native");
+        getAd(3);
+    }
+
+    void GetAudio()
+    {
+        Debug.Log ("Requested Audio");
+        getAd(4);
+    }
+
+    void GetVideo()
+    {
+        Debug.Log ("Requested Video");
+        getAd(5);
+    }
+
+    void CheckInterstitial()
+    {
+        Debug.Log ("Checking Interstitial");
+        return checkAd(2) == 1;
+    }
+
+    void CheckTopBanner()
+    {
+        Debug.Log ("Checking Top Banner");
+        return checkAd(0) == 1;
+    }
+
+    void CheckBottomBanner()
+    {
+        Debug.Log ("Checking Bottom Banner");
+        return checkAd(1) == 1;
+    }
+
+    void CheckNative()
+    {
+        Debug.Log ("Checking Native");
+        return checkAd(3) == 1;
+    }
+
+    void CheckAudio()
+    {
+        Debug.Log ("Checking Audio");
+        return checkAd(4) == 1;
+    }
+
+    void CheckVideo()
+    {
+        Debug.Log ("Checking Video");
+        return checkAd(5) == 1;
     }
 }
 ```
@@ -40,14 +100,19 @@ public class RedTroopsSDK : MonoBehaviour {
 
 > You may add it on multiple GameObjects.
 
-3) Add the following lines to trigger an interstitial ad:
+3) Add the following lines to trigger an ad:
 
 ```js
 
 #if UNITY_IPHONE
 if (Application.platform == RuntimePlatform.IPhonePlayer) {
     try{
-        this.GetComponent("RedTroopsSDK").GetComponent("RedTroopsSDK").SendMessage("GetInterstitial");
+        this.GetComponent(RedTroopsSDK).GetInterstitial();
+        this.GetComponent(RedTroopsSDK).GetTopBanner();
+        this.GetComponent(RedTroopsSDK).GetBottomBanner();
+        this.GetComponent(RedTroopsSDK).GetNative();
+        this.GetComponent(RedTroopsSDK).GetAudio();
+        this.GetComponent(RedTroopsSDK).GetVideo();
     } catch (err){
         Debug.Log("SDK does not exist");
     }
@@ -59,31 +124,6 @@ if (Application.platform == RuntimePlatform.IPhonePlayer) {
         var cls_UnityPlayer =  new AndroidJavaClass("com.unity3d.player.UnityPlayer");
         var obj_Activity = cls_UnityPlayer.GetStatic.<AndroidJavaObject>("currentActivity");
         obj_Activity.CallStatic("showInterstitialAd");
-    } catch (err){
-        Debug.Log("SDK does not exist");
-    }
-#endif
-
-```
-
-4) Add the following lines to trigger a banner ad:
-
-```js
-
-#if UNITY_IPHONE
-if (Application.platform == RuntimePlatform.IPhonePlayer) {
-    try{
-        this.GetComponent("RedTroopsSDK").GetComponent("RedTroopsSDK").SendMessage("GetBanner");
-    } catch (err){
-        Debug.Log("SDK does not exist");
-    }
-}
-#endif
-
-#if UNITY_ANDROID
-    try{
-        var cls_UnityPlayer =  new AndroidJavaClass("com.unity3d.player.UnityPlayer");
-        var obj_Activity = cls_UnityPlayer.GetStatic.<AndroidJavaObject>("currentActivity");
         obj_Activity.CallStatic("showBannerAd");
     } catch (err){
         Debug.Log("SDK does not exist");
@@ -92,6 +132,6 @@ if (Application.platform == RuntimePlatform.IPhonePlayer) {
 
 ```
 
-5) Export your project to Android and to iOS projects.
+4) Export your project to Android and to iOS projects.
 
-6) Follow [Unity Android SDK](http://github.com/redtroops/android-sdk) and [Unity iOS SDK](https://github.com/RedTroops/IOS-SDK/wiki/Unity:-iOS-SDK-Integration) documentations for implementations in your exported projects.
+5) Follow [Unity Android SDK](http://github.com/redtroops/android-sdk) and [Unity iOS SDK](https://github.com/RedTroops/IOS-SDK/wiki/Unity:-iOS-SDK-Integration) documentations for implementations in your exported projects.
