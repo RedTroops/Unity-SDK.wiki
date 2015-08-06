@@ -9,6 +9,10 @@
 
 1) Create a new *C#* script in your *Plugins* folder (Not in your scripts folder) named *RedTroopsSDK* containing the following:
 
+[Download link](https://raw.githubusercontent.com/RedTroops/Unity-SDK/master/RedTroopsSDK.cs)
+
+Or copy and paste into `Plugins/RedTroopsSDK.cs`:
+
 > Required: Create Plugins folder if it did not exist.
 
 ```csharp
@@ -100,7 +104,7 @@ public class RedTroopsSDK : MonoBehaviour {
 
 > You may add it on multiple GameObjects.
 
-3) Add the following lines to trigger an ad:
+3) Add the following lines to trigger all or any of the ads:
 
 ```js
 
@@ -164,7 +168,7 @@ if (Application.platform == RuntimePlatform.IPhonePlayer) {
 #endif
 ```
 
-> Note: Currently checking if an ad is loaded is only avaiable for iOS projects.
+> Note: Currently checking if an ad is loaded is only available for iOS projects.
 
 5) Export your project to Android and to iOS projects.
 
